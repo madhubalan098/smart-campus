@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Add Course - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">Create Course</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="course_name" class="form-label">Course Name</label>
+                    <input type="text" class="form-control" name="course_name" id="course_name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="faculty_id" class="form-label">Assign Faculty</label>
+                    <select class="form-select" name="faculty_id" id="faculty_id" required>
+                        <option value="" selected disabled>Choose Faculty...</option>
+                        {% for faculty in faculties %}
+                        <option value="{{ faculty.id }}">{{ faculty.user.name }} ({{ faculty.department }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="start_date" class="form-label">Start Date</label>
+                        <input type="date" class="form-control" name="start_date" id="start_date" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="end_date" class="form-label">End Date</label>
+                        <input type="date" class="form-control" name="end_date" id="end_date" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-4">Create Course</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

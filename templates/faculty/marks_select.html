@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Marks Entry - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4 class="text-primary fw-bold">Academic Marks Management</h4>
+        <p class="text-muted">Select a course to record internal and external marks.</p>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-light">{{ course.course_name }}</div>
+            <div class="card-body">
+                <p class="small text-muted mb-3">Assessment Period: 2026 Semester</p>
+                <div class="d-grid shadow-sm">
+                    <a href="{{ url_for('faculty.upload_marks', course_id=course.id) }}" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-file-upload me-2"></i> Enter / Update Marks
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted py-5">
+        <p>No courses assigned for marks entry.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

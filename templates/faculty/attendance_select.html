@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance Management - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4 class="text-primary fw-bold">Daily Attendance Management</h4>
+        <p class="text-muted">Select a course to record or update attendance.</p>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-light">{{ course.course_name }}</div>
+            <div class="card-body">
+                <p class="small text-muted mb-3">Course Code: {{ course.id }}</p>
+                <div class="d-grid shadow-sm">
+                    <a href="{{ url_for('faculty.mark_attendance', course_id=course.id) }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-edit me-2"></i> Mark Attendance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted py-5">
+        <p>No courses assigned to your profile yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4 class="text-primary fw-bold">Student Academic Portal</h4>
+        <hr>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5 class="text-primary fw-bold mb-3"><i class="fas fa-tasks me-2"></i> Quick Links</h5>
+            <div class="list-group list-group-flush">
+                <a href="{{ url_for('student.attendance_report') }}" class="list-group-item list-group-item-action border-0 px-0">
+                    <i class="fas fa-calendar-check text-success me-2"></i> My Attendance Record
+                </a>
+                <a href="{{ url_for('student.academic_report') }}" class="list-group-item list-group-item-action border-0 px-0">
+                    <i class="fas fa-file-invoice text-info me-2"></i> Academic Performance
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5 class="text-primary fw-bold mb-3"><i class="fas fa-info-circle me-2"></i> System Message</h5>
+            <p class="small text-muted">Please ensure your contact details are updated in the administration office for emergency alerts.</p>
+            <p class="small text-muted mt-2">• Check your marks regularly.</p>
+            <p class="small text-muted">• Maintain minimum 75% attendance.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

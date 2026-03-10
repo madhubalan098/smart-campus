@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4 class="text-primary fw-bold">Faculty Portal</h4>
+        <hr>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Academic Tasks</div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Regular Attendance Marking
+                        <span class="badge bg-primary rounded-pill">Daily</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Internal Assessment Upload
+                        <span class="badge bg-info rounded-pill">Pending</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Progress Monitoring
+                        <span class="badge bg-warning rounded-pill">Ongoing</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Academic Guidelines</div>
+            <div class="card-body">
+                <small class="text-muted">
+                    <p>• Attendance must be updated within 24 hours of the class.</p>
+                    <p>• Internal marks should be entered before the final assessment week.</p>
+                    <p>• Report any significant performance drops to the department head.</p>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Enroll Student - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">Enroll Student in Course</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="student_id" class="form-label">Select Student</label>
+                    <select class="form-select" name="student_id" id="student_id" required>
+                        <option value="" selected disabled>Choose Student...</option>
+                        {% for student in students %}
+                        <option value="{{ student.id }}">{{ student.user.name }} (Roll: {{ student.roll_no }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="course_id" class="form-label">Select Course</label>
+                    <select class="form-select" name="course_id" id="course_id" required>
+                        <option value="" selected disabled>Choose Course...</option>
+                        {% for course in courses %}
+                        <option value="{{ course.id }}">{{ course.course_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-4">Enroll Student</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

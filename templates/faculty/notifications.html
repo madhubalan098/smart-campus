@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Alerts - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4 class="text-primary fw-bold">Academic Performance Alerts</h4>
+        <p class="text-muted">Students requiring immediate attention based on system thresholds.</p>
+        <hr>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white">Identified Risk Students</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Reason</th>
+                        <th>Attendance</th>
+                        <th>Current Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in risk_students %}
+                    <tr class="{{ 'table-danger' if student.reason == 'Low Attendance' else 'table-warning' }}">
+                        <td><strong>{{ student.name }}</strong></td>
+                        <td>{{ student.course }}</td>
+                        <td><span class="badge bg-danger">{{ student.reason }}</span></td>
+                        <td>{{ student.attendance }}%</td>
+                        <td>{{ student.marks }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No academic alerts at this time.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

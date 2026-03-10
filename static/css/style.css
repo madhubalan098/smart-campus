@@ -1,0 +1,16 @@
+/* Custom styles for Smart Campus Management System */
+.card {
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.badge {
+    padding: 0.5em 1em;
+}
+.sidebar .active {
+    border-left: 4px solid #3498db;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.05);
+}

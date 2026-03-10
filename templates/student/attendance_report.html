@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My Attendance Record - Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4 class="text-primary fw-bold">Attendance Record Summary</h4>
+        <p class="text-muted">Detailed view of your course-wise attendance status.</p>
+        <hr>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Course Module</th>
+                        <th>Total Classes</th>
+                        <th>Classes Attended</th>
+                        <th>Attendance (%)</th>
+                        <th>Eligibility Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in attendance_data %}
+                    <tr>
+                        <td class="fw-bold">{{ data.course }}</td>
+                        <td>{{ data.total }}</td>
+                        <td>{{ data.present }}</td>
+                        <td>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar {{ 'bg-success' if data.percentage >= 75 else 'bg-danger' }}" 
+                                     role="progressbar" style="width: {{ data.percentage }}%;"></div>
+                            </div>
+                            <small>{{ data.percentage }}%</small>
+                        </td>
+                        <td>
+                            <span class="badge {{ 'bg-success' if data.status == 'Eligible' else 'bg-danger' }}">
+                                {{ data.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No attendance data available yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
